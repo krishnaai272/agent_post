@@ -1,0 +1,9 @@
+Machine learning is a field of artificial intelligence that enables systems
+to learn from data and improve performance without explicit programming.
+
+There are three main types of machine learning:
+1. Supervised learning
+2. Unsupervised learning
+3. Reinforcement learning
+
+Machine learning is widely used in healthcare, finance, and automation.

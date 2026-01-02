@@ -1,0 +1,34 @@
+---
+
+# 3️⃣ Architecture Diagram (`architecture.mmd`)
+
+This **perfectly mirrors your LangGraph implementation**.
+
+---
+
+## 📐 `architecture.mmd`
+
+```mermaid
+graph TD
+
+User[User Query] --> Router[Intent Router]
+
+Router -->|Q&A| Retrieve[Retrieve Node]
+Router -->|Summarize| Summarize[Summarize Node]
+Router -->|LinkedIn| LinkedIn[LinkedIn Node]
+
+Retrieve --> QA[Answer Generation]
+QA --> Reflect[Reflection Node]
+
+Summarize --> Reflect
+LinkedIn --> Reflect
+
+Reflect --> Output[Final Answer]
+
+Retrieve --> VectorDB[(ChromaDB)]
+Summarize --> VectorDB
+LinkedIn --> VectorDB
+
+VectorDB --> Retrieve
+VectorDB --> Summarize
+VectorDB --> LinkedIn
